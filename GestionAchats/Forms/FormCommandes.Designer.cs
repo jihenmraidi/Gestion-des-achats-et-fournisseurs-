@@ -93,9 +93,9 @@ namespace GestionAchats.Forms
             //
             this.chkRetard.Location = new System.Drawing.Point(390, 29);
             this.chkRetard.Name = "chkRetard";
-            this.chkRetard.Size = new System.Drawing.Size(200, 24);
+            this.chkRetard.Size = new System.Drawing.Size(330, 24);
             this.chkRetard.TabIndex = 2;
-            this.chkRetard.Text = "Seulement les commandes en retard";
+            this.chkRetard.Text = "Seulement les retards en cours (non livrées)";
             this.chkRetard.AutoSize = true;
             this.chkRetard.UseVisualStyleBackColor = true;
             this.chkRetard.CheckedChanged += new System.EventHandler(this.chkRetard_CheckedChanged);

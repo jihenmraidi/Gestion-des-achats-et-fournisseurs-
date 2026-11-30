@@ -114,6 +114,10 @@ namespace GestionAchats.Forms
 
             _id = 0;
             cboDemandeur.SelectedIndex = cboDemandeur.Items.Count > 0 ? 0 : -1;
+            if (Session.Courant != null)
+                Outils.Choisir(cboDemandeur, Session.Courant.Id);    // le demandeur par défaut est l'utilisateur connecté
+            if (Outils.Valeur(cboDemandeur) == 0 && cboDemandeur.Items.Count > 0)
+                cboDemandeur.SelectedIndex = 0;
             cboArticle.SelectedIndex = cboArticle.Items.Count > 0 ? 0 : -1;
             Outils.Fixer(nudQuantite, 1);
             dtpDemande.Value = DateTime.Today;

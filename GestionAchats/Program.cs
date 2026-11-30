@@ -26,7 +26,6 @@ namespace GestionAchats
                     else
                     {
                         // Aucune migration créée : EF crée directement les tables à partir des classes.
-                        // L'application fonctionne donc dès le premier lancement (F5).
                         db.Database.EnsureCreated();
                     }
                 }
@@ -39,7 +38,22 @@ namespace GestionAchats
                 return;
             }
 
-            Application.Run(new FormPrincipal());
+            // Boucle : connexion -> application -> (déconnexion) -> connexion...
+            bool continuer = true;
+            while (continuer)
+            {
+                Session.Fermer();
+
+                using (FormLogin connexion = new FormLogin())
+                {
+                    if (connexion.ShowDialog() != DialogResult.OK)
+                        break;                                      // « Quitter » ou trop d'échecs
+                }
+
+                FormPrincipal principal = new FormPrincipal();
+                Application.Run(principal);
+                continuer = principal.Deconnexion;
+            }
         }
     }
 }

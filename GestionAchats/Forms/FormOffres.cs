@@ -9,7 +9,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace GestionAchats.Forms
 {
-    // Cas d'utilisation : « Saisir les offres », « Comparer les offres » (score multicritère),
+    // Cas d'utilisation : « Saisir les offres », « Comparer les offres » ,
     // « Valider le choix fournisseur » et « Créer un bon de commande »
     public partial class FormOffres : Form
     {
@@ -65,6 +65,10 @@ namespace GestionAchats.Forms
                 Outils.Remplir(cboAcheteur,
                     users.Where(u => u.Role == Role.Acheteur || u.Role == Role.ResponsableAchats || u.Role == Role.Administrateur)
                          .Select(u => new Choix(u.Id, u.Nom + " (" + u.Role + ")")).ToList());
+                if (Session.Courant != null)
+                    Outils.Choisir(cboAcheteur, Session.Courant.Id);   // l'utilisateur connecté, s'il est dans la liste
+                if (Outils.Valeur(cboAcheteur) == 0 && cboAcheteur.Items.Count > 0)
+                    cboAcheteur.SelectedIndex = 0;
             }
         }
 

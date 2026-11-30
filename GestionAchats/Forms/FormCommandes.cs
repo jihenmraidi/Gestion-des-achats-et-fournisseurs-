@@ -82,7 +82,7 @@ namespace GestionAchats.Forms
                     .ToList();
 
                 var liste = commandes
-                    .Where(c => Outils.Contient(c.Fournisseur.Nom, filtre) && (!seulementRetard || c.EstEnRetard()))
+                    .Where(c => Outils.Contient(c.Fournisseur.Nom, filtre) && (!seulementRetard || Outils.RetardEnCours(c)))
                     .OrderByDescending(c => c.Id)
                     .Select(c => new
                     {
@@ -179,6 +179,10 @@ namespace GestionAchats.Forms
             _id = 0;
             cboFournisseur.SelectedIndex = cboFournisseur.Items.Count > 0 ? 0 : -1;
             cboAcheteur.SelectedIndex = cboAcheteur.Items.Count > 0 ? 0 : -1;
+            if (Session.Courant != null)
+                Outils.Choisir(cboAcheteur, Session.Courant.Id);     // l'utilisateur connecté, s'il est dans la liste
+            if (Outils.Valeur(cboAcheteur) == 0 && cboAcheteur.Items.Count > 0)
+                cboAcheteur.SelectedIndex = 0;
             dtpCommande.Value = DateTime.Today;
             dtpPrevue.Value = DateTime.Today.AddDays(7);
             cboStatut.SelectedItem = StatutCommande.Brouillon;
@@ -191,6 +195,12 @@ namespace GestionAchats.Forms
             grpDetails.Text = "Nouveau bon de commande";
             btnSupprimer.Enabled = false;
             MajTotal();
+        }
+
+        // Appelé par l'alerte du tableau de bord : n'affiche que les retards en cours
+        public void FiltrerRetards()
+        {
+            chkRetard.Checked = true;
         }
 
         private void MajTotal()
